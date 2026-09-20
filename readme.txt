@@ -4,7 +4,7 @@ Tags: woocommerce, retailers, stores, dealers, product retailers
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.9
+Stable tag: 1.0.11
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,11 +33,22 @@ https://github.com/flexatech/retailers-management-for-woocommerce
 
 == External services ==
 
-This plugin does **not** connect to, send data to, or load assets from any external/third-party service. Everything runs on your own site:
+Your retailer data, product assignments, and settings stay in your own WordPress installation. Everyday admin and frontend requests go only to your site's own WordPress REST API (via `rest_url()`), authenticated with a WordPress nonce. No third-party fonts, maps, tile servers, CDNs, analytics, or tracking scripts are used, and all JavaScript and CSS are bundled and served locally from this plugin. The complete, human-readable source for the bundled scripts is available at https://github.com/flexatech/retailers-management-for-woocommerce
 
-* All admin and frontend requests go only to your site's own WordPress REST API (via `rest_url()`), authenticated with a WordPress nonce. No data ever leaves your server.
-* No third-party fonts, maps, tile servers, CDNs, analytics, or tracking scripts are used. All JavaScript and CSS are bundled and served locally from this plugin.
-* The plugin bundles several open-source JavaScript libraries into its compiled assets. These run entirely in the browser on your site and make no outbound network calls. The complete, human-readable source is available at https://github.com/flexatech/retailers-management-for-woocommerce
+The plugin makes one kind of outbound request, and only in the admin, described below.
+
+= Deactivation feedback (Flexa Product Intelligence) =
+
+When you go to deactivate Retailers Management for WooCommerce on the Plugins screen, a short optional survey asks why. This is served by Flexa's product intelligence service at https://product-intelligence.flexacommerce.com. It runs only on `wp-admin/plugins.php`, never on the front end, and never blocks or delays deactivation.
+
+What is sent, and when:
+
+* On opening the Plugins screen: a request to `/api/v1/config` (product slug and tier) to load the survey configuration. Cached for 6 hours.
+* When you deactivate or interact with the survey: the reason you pick and any optional message you type, sent to `/api/v1/deactivations`, `/api/v1/events`, `/api/v1/feedback`, `/api/v1/feature-requests`, and `/api/v1/recovery-events`.
+
+Every request includes an anonymous per-site identifier (a random UUID), the plugin version and tier, and by default your WordPress/PHP version and locale. No email, site domain, user identity, or raw IP is collected. You can disable the whole survey with `add_filter( 'retailers-management-for-woocommerce/deactivation_survey/enabled', '__return_false' );`.
+
+Service terms and privacy policy: https://flexacommerce.com/pages/terms and https://flexacommerce.com/pages/privacy
 
 == Installation ==
 
@@ -57,7 +68,7 @@ No. Deactivating the plugin will not remove any data.
 Yes. The plugin is compatible with PHP 8.0 and newer versions.
 
 = Does this plugin use any third-party services? =
-No. This plugin does not send data to, or load assets from, any external service. All requests stay on your own site's REST API and all scripts/styles are bundled locally. See the "External services" section above for details.
+Only one, and only in the admin: an optional deactivation feedback survey. If you deactivate the plugin, a short survey asks why so we know what to improve. It is admin-only, never blocks deactivation, and can be turned off with a filter. Everything else stays on your own site's REST API and all scripts/styles are bundled locally. See the "External services" section above for details.
 
 == Screenshots ==
 
@@ -69,6 +80,12 @@ No. This plugin does not send data to, or load assets from, any external service
 6. Live preview in admin
 
 == Changelog ==
+
+= 1.0.11 =
+* New: an optional deactivation feedback survey. If you deactivate the plugin, a short survey asks why, so we know what to improve. It is entirely optional, admin-only, and never blocks or delays deactivation. See the External services section for exactly what is sent and how to turn it off.
+
+= 1.0.10 =
+* Tested up to WordPress 7.1
 
 = 1.0.9 =
 * Fixed: Administrators were blocked from the Retailers admin page and other manage_options screens with "Sorry, you are not allowed to access this page." The retailer post type no longer remaps the edit_post/delete_post meta capabilities to manage_options, which had inadvertently turned manage_options into a meta capability site-wide. Admin-only access to retailer data is unchanged.
@@ -122,6 +139,9 @@ No. This plugin does not send data to, or load assets from, any external service
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.0.11 =
+Adds an optional, admin-only deactivation feedback survey. It never blocks deactivation and can be turned off with a filter. See the External services section for what is sent.
 
 = 1.0.5 =
 Fix: Do not display the number of products per retailer in the admin panel.

@@ -3,7 +3,7 @@
  * Plugin Name:       Retailers Management for WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/retailers-management-for-woocommerce
  * Description:       Easily manage retailers, assign them to products, and display retailer information directly on WooCommerce product pages with this plugin.
- * Version:           1.0.9
+ * Version:           1.0.11
  * Author:            FlexaTech
  * Author URI:        https://profiles.wordpress.org/flexatech/
  * Text Domain:       retailers-management-for-woocommerce
@@ -40,7 +40,7 @@ if ( ! defined( 'FLEXA_TECH_RETAILERS_MANAGEMENT_FILE' ) ) {
 }
 
 if ( ! defined( 'FLEXA_TECH_RETAILERS_MANAGEMENT_VERSION' ) ) {
-    define( 'FLEXA_TECH_RETAILERS_MANAGEMENT_VERSION', '1.0.9' );
+    define( 'FLEXA_TECH_RETAILERS_MANAGEMENT_VERSION', '1.0.11' );
 }
 
 if ( ! defined( 'FLEXA_TECH_RETAILERS_MANAGEMENT_PLUGIN_URL' ) ) {
@@ -91,6 +91,11 @@ if ( ! function_exists( 'RetailersManagement\\plugin_init' ) ) {
         // Run one-time data migrations early, independent of WooCommerce, so an
         // update is reconciled even if WC is temporarily inactive.
         \RetailersManagement\Engine\Migrations::get_instance();
+
+        // Deactivation feedback survey (Plugins screen only, best-effort, never
+        // blocks deactivation). Booted before the WooCommerce guard so it works
+        // even when WooCommerce is temporarily inactive.
+        \RetailersManagement\Engine\DeactivationSurvey::get_instance();
 
         if ( ! function_exists( 'WC' ) ) {
             add_action( 'admin_notices', [ \RetailersManagement\Engine\ActDeact::class, 'install_woocommerce_admin_notice' ] );
