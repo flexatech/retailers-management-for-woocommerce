@@ -4,7 +4,7 @@ Tags: woocommerce, retailers, stores, dealers, product retailers
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ Only one, and only in the admin: an optional deactivation feedback survey. If yo
 
 == Changelog ==
 
+= 1.0.12 =
+* Tested with WordPress 7.2.
+* Improvement: when several Flexa plugins are active, the deactivation survey now loads from the newest bundled copy of its library instead of whichever plugin loaded first. The bundled library is updated to 1.1.0.
+
 = 1.0.11 =
 * New: an optional deactivation feedback survey. If you deactivate the plugin, a short survey asks why, so we know what to improve. It is entirely optional, admin-only, and never blocks or delays deactivation. See the External services section for exactly what is sent and how to turn it off.
 
@@ -139,6 +143,9 @@ Only one, and only in the admin: an optional deactivation feedback survey. If yo
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.0.12 =
+Tested with WordPress 7.2, plus a small fix to how the deactivation survey library loads alongside other Flexa plugins.
 
 = 1.0.11 =
 Adds an optional, admin-only deactivation feedback survey. It never blocks deactivation and can be turned off with a filter. See the External services section for what is sent.
